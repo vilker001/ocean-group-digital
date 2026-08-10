@@ -108,7 +108,7 @@ const Hero: React.FC<HeroProps> = ({ onSimulateClick }) => {
             </button>
           </div>
             {/* Avaliações e projetos entregues — posicionado mais em baixo */}
-            <div className="flex items-center gap-3 pt-4 border-t border-slate-200/40 mt-20">
+            <div className="flex items-center gap-3 pt-4 border-t border-slate-200/40 mt-10">
               <div className="flex items-center gap-1 text-amber-400 text-sm">
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
               </div>
