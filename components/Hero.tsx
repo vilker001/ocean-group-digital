@@ -20,12 +20,6 @@ interface HeroProps {
   onSimulateClick: () => void;
 }
 
-const statsItems = [
-  { value: '50+', label: 'Projetos entregues\ncom sucesso', icon: Users },
-  { value: '15+', label: 'Tecnologias\nutilizadas', icon: Code2 },
-  { value: '98%', label: 'Satisfação dos\nclientes', icon: Trophy },
-  { value: '4+', label: 'Anos de experiência\nno mercado', icon: TrendingUp },
-];
 
 const partnerLogos = [
   { name: 'Services4you', icon: Shield, color: '#0A6CFF' },
@@ -114,15 +108,40 @@ const Hero: React.FC<HeroProps> = ({ onSimulateClick }) => {
             </button>
           </div>
 
-          <div className="flex items-center gap-3 mt-6 pt-4 border-t border-slate-200/60 w-full">
-            <div className="flex items-center gap-1 text-amber-400 text-sm">
-              <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+          <div className="flex flex-col gap-2 mt-6 pt-4 border-t border-slate-200/60 w-full">
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1 text-amber-400 text-sm">
+                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+              </div>
+              <span className="text-xs font-bold text-[#0B1532]">5.0/5</span>
+              <span className="text-slate-300">•</span>
+              <span className="text-xs text-[#5B6F8C] font-medium">
+                +50 projectos digitais desenvolvidos e entregues com sucesso
+              </span>
             </div>
-            <span className="text-xs font-bold text-[#0B1532]">5.0/5</span>
-            <span className="text-slate-300">•</span>
-            <span className="text-xs text-[#5B6F8C] font-medium">
-              +50 projetos de alta performance entregues
-            </span>
+
+            {/* Empresas que confiam na nossa tecnologia — alinhado no canto inferior esquerdo com maior afastamento para baixo */}
+            <div className="flex flex-col items-center justify-center gap-2 mt-10 pt-5 border-t border-slate-200/40 w-full">
+              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.1em] leading-none">
+                Empresas que confiam na nossa tecnologia
+              </span>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-400 mt-1">
+                {partnerLogos.map((partner, i) => {
+                  const Icon = partner.icon;
+                  return (
+                    <div key={i} className="flex items-center gap-1 opacity-90 hover:opacity-100 transition-opacity shrink-0">
+                      <Icon
+                        size={12}
+                        style={{ color: partner.color, transform: partner.rotate ? `rotate(${partner.rotate}deg)` : 'none' }}
+                      />
+                      <span className="text-[10px] font-bold tracking-tight text-[#0B1532] whitespace-nowrap">
+                        {partner.name}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
           </div>
 
         </div>
@@ -148,75 +167,12 @@ const Hero: React.FC<HeroProps> = ({ onSimulateClick }) => {
               }}
             />
 
-            {/*
-              AQUI ENTRA A TUA FOTO.
-              O ficheiro está em: public/assets/hero-devices.png
-              Ficheiros dentro de "public" NÃO se importam com import —
-              usa-se sempre o caminho direto a partir da raiz, como abaixo.
-            */}
             <img
               src="/assets/hero.png"
               alt="Pré-visualização de projetos desenvolvidos pela Ocean Group"
               className="relative z-10 w-full h-full object-contain"
               style={{ border: 'none', outline: 'none', boxShadow: 'none' }}
             />
-          </div>
-        </div>
-
-
-      </div>
-
-      {/* ── Bottom Section: Stats & Partners Row ── */}
-      <div className="w-full relative z-10 border-t border-slate-200/50 bg-[#F7F9FF]" style={{ padding: '16px 0' }}>
-        <div className="container mx-auto px-6 md:px-12 flex flex-col lg:flex-row items-center justify-between gap-4 lg:gap-6">
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5 lg:gap-7 w-full lg:w-auto">
-            {statsItems.map((stat, i) => {
-              const Icon = stat.icon;
-              return (
-                <div key={i} className="flex items-center gap-2 shrink-0">
-                  <div className="flex items-center justify-center size-8 rounded-full bg-[#EBF3FF] text-[#0A6CFF] shrink-0">
-                    <Icon size={15} className="stroke-[2.5]" />
-                  </div>
-                  <div className="flex flex-col">
-                    <span className="text-sm md:text-base font-black text-[#0B1532] leading-tight">
-                      {stat.value}
-                    </span>
-                    <span className="text-[8px] md:text-[10px] font-bold text-slate-500 leading-tight whitespace-pre-line">
-                      {stat.label}
-                    </span>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          <div className="hidden lg:block w-[1px] h-8 bg-slate-200/80 shrink-0" />
-
-          <div className="hidden lg:block w-[1px] h-8 bg-slate-200/80 shrink-0" />
-
-          <div className="hidden lg:block w-[1px] h-8 bg-slate-200/80 shrink-0" />
-
-          <div className="mx-auto flex flex-col items-center gap-2 w-full lg:w-auto">
-            <span className="text-center text-[9px] md:text-[10px] font-bold text-slate-400 uppercase tracking-[0.12em] leading-none">
-              Empresas que confiam na nossa tecnologia
-            </span>
-            <div className="flex flex-nowrap items-center justify-center gap-x-5 gap-y-1.5 text-slate-400 overflow-x-auto max-w-full">
-              {partnerLogos.map((partner, i) => {
-                const Icon = partner.icon;
-                return (
-                  <div key={i} className="flex items-center gap-1 opacity-90 hover:opacity-100 transition-opacity shrink-0">
-                    <Icon
-                      size={13}
-                      style={{ color: partner.color, transform: partner.rotate ? `rotate(${partner.rotate}deg)` : 'none' }}
-                    />
-                    <span className="text-[10px] md:text-[11px] font-bold tracking-tight text-[#0B1532] whitespace-nowrap">
-                      {partner.name}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
           </div>
         </div>
 

@@ -17,7 +17,7 @@ const Home: React.FC = () => {
   const [isSimulatorOpen, setSimulatorOpen] = useState(false);
 
   useEffect(() => {
-    const observerOptions = { threshold: 0.08 };
+    const observerOptions = { threshold: 0.05 };
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
@@ -27,7 +27,16 @@ const Home: React.FC = () => {
       });
     }, observerOptions);
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    const elements = document.querySelectorAll('.reveal');
+    elements.forEach(el => {
+      observer.observe(el);
+      // Fallback: se o elemento já estiver visível ou o observer demorar
+      const rect = el.getBoundingClientRect();
+      if (rect.top < window.innerHeight) {
+        el.classList.add('animate-reveal');
+      }
+    });
+
     return () => observer.disconnect();
   }, []);
 

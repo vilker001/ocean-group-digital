@@ -4,15 +4,12 @@
  * Módulo centralizado para envio de emails via EmailJS.
  * Usado pelo ProjectSimulator (quiz) para enviar os dados
  * da simulação como email real para a equipa comercial.
- *
- * ⚠️  IMPORTANTE: Preencha os 3 IDs abaixo com os valores
- *    obtidos no painel do EmailJS (https://dashboard.emailjs.com).
  */
 
 import emailjs from '@emailjs/browser';
 
 // ─────────────────────────────────────────────────────────
-// Credenciais EmailJS — substituir pelos valores reais
+// Credenciais EmailJS oficiais configuradas
 // ─────────────────────────────────────────────────────────
 const EMAILJS_SERVICE_ID  = 'service_gzksg64';
 const EMAILJS_TEMPLATE_ID = 'template_09344au';
@@ -49,8 +46,7 @@ export async function sendQuizResults(data: QuizData): Promise<SendResult> {
         return { success: false, error: 'Nome e e-mail são obrigatórios.' };
     }
 
-    // Parâmetros do template — os nomes das chaves devem coincidir
-    // exatamente com as variáveis {{...}} definidas no template EmailJS.
+    // Parâmetros do template — coincidem com o template EmailJS
     const templateParams = {
         from_name: data.name,
         from_email: data.email,
