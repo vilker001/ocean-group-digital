@@ -107,9 +107,8 @@ const Hero: React.FC<HeroProps> = ({ onSimulateClick }) => {
               Ver Projetos
             </button>
           </div>
-
-          <div className="flex flex-col gap-2 mt-6 pt-4 border-t border-slate-200/60 w-full">
-            <div className="flex items-center gap-3">
+            {/* Avaliações e projetos entregues — posicionado mais em baixo */}
+            <div className="flex items-center gap-3 pt-4 border-t border-slate-200/40 mt-20">
               <div className="flex items-center gap-1 text-amber-400 text-sm">
                 <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
               </div>
@@ -119,31 +118,6 @@ const Hero: React.FC<HeroProps> = ({ onSimulateClick }) => {
                 +50 projectos digitais desenvolvidos e entregues com sucesso
               </span>
             </div>
-
-            {/* Empresas que confiam na nossa tecnologia — alinhado no canto inferior esquerdo com maior afastamento para baixo */}
-            <div className="flex flex-col items-center justify-center gap-2 mt-10 pt-5 border-t border-slate-200/40 w-full">
-              <span className="text-[9px] font-bold text-slate-400 uppercase tracking-[0.1em] leading-none">
-                Empresas que confiam na nossa tecnologia
-              </span>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-slate-400 mt-1">
-                {partnerLogos.map((partner, i) => {
-                  const Icon = partner.icon;
-                  return (
-                    <div key={i} className="flex items-center gap-1 opacity-90 hover:opacity-100 transition-opacity shrink-0">
-                      <Icon
-                        size={12}
-                        style={{ color: partner.color, transform: partner.rotate ? `rotate(${partner.rotate}deg)` : 'none' }}
-                      />
-                      <span className="text-[10px] font-bold tracking-tight text-[#0B1532] whitespace-nowrap">
-                        {partner.name}
-                      </span>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
         </div>
 
         {/* ── Right Column: Sua imagem/foto real ── */}
