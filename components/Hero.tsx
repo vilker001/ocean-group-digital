@@ -70,19 +70,6 @@ const Hero: React.FC<HeroProps> = ({ onSimulateClick }) => {
         {/* ── Left Column: Text & CTA ── */}
         <div className="flex flex-col items-start text-left animate-slide-up relative z-20">
 
-          <div
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full mb-4 border"
-            style={{
-              background: 'rgba(10,108,255,0.06)',
-              borderColor: 'rgba(10,108,255,0.18)',
-            }}
-          >
-            <Sparkles size={13} className="text-[#0A6CFF] animate-pulse" />
-            <span className="text-[11px] md:text-[12px] font-bold uppercase tracking-[0.15em] text-[#0A6CFF]">
-              Engenharia & Design de Conversão Digital
-            </span>
-          </div>
-
           <h1 className="font-extrabold leading-[1.08] mb-4 tracking-tight text-[#0B1532] font-display" style={{ fontSize: 'clamp(1.5rem, 2.8vw, 2.5rem)' }}>
             Criamos websites e
             <br />
