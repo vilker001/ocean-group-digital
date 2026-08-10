@@ -107,17 +107,6 @@ const Hero: React.FC<HeroProps> = ({ onSimulateClick }) => {
               Ver Projetos
             </button>
           </div>
-            {/* Avaliações e projetos entregues — posicionado mais em baixo */}
-            <div className="flex items-center gap-3 pt-4 border-t border-slate-200/40 mt-4">
-              <div className="flex items-center gap-1 text-amber-400 text-sm">
-                <span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
-              </div>
-              <span className="text-xs font-bold text-[#0B1532]">5.0/5</span>
-              <span className="text-slate-300">•</span>
-              <span className="text-xs text-[#5B6F8C] font-medium">
-                +50 projectos digitais desenvolvidos e entregues com sucesso
-              </span>
-            </div>
         </div>
 
         {/* ── Right Column: Sua imagem/foto real ── */}
