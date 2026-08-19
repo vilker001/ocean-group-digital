@@ -42,10 +42,10 @@ const steps: StepInfo[] = [
         titleHighlight: 'investimento',
         titlePost: ' estimado para este projeto?',
         options: [
-            'Menos de 25.000 MZN',
-            '25.000 a 100.000 MZN',
-            '100.000 a 500.000 MZN',
-            'Acima de 500.000 MZN',
+            'Iniciação / Teste de Conceito',
+            'Escala & Crescimento Acelerado',
+            'Ecossistema Completo / Enterprise',
+            'Sob Avaliação / A Definir',
         ],
     },
     {
@@ -189,11 +189,11 @@ const ProjectSimulator: React.FC<ProjectSimulatorProps> = ({ onClose }) => {
     };
 
     return (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center px-4 py-6">
+        <div className="fixed inset-0 z-[200] flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
             {/* Backdrop */}
             <div
-                className="absolute inset-0 backdrop-blur-md"
-                style={{ background: 'rgba(11, 21, 50, 0.45)' }}
+                className="fixed inset-0 backdrop-blur-md"
+                style={{ background: 'rgba(11, 21, 50, 0.55)' }}
                 onClick={onClose}
                 aria-hidden="true"
             />
@@ -205,13 +205,13 @@ const ProjectSimulator: React.FC<ProjectSimulatorProps> = ({ onClose }) => {
                 aria-labelledby={titleId}
                 ref={modalRef}
                 tabIndex={-1}
-                className="quiz-panel relative w-full max-w-2xl rounded-[1.75rem] overflow-hidden outline-none"
-                style={{ animation: 'revealUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards' }}
+                className="quiz-panel relative w-full max-w-2xl my-auto rounded-2xl sm:rounded-[1.75rem] overflow-hidden outline-none max-h-[90dvh] flex flex-col shadow-2xl"
+                style={{ animation: 'revealUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards' }}
             >
-                {/* Barra de assinatura no topo — mesmo padrão usado no gboard do site */}
-                <div className="absolute top-0 left-0 right-0 h-[4px]" style={{ background: 'var(--gradient-primary)' }} />
+                {/* Barra de assinatura no topo */}
+                <div className="shrink-0 h-[4px]" style={{ background: 'var(--gradient-primary)' }} />
 
-                <div className="relative p-7 sm:p-9 md:p-12">
+                <div className="relative p-5 sm:p-8 md:p-10 overflow-y-auto flex-1">
                     {/* Close button */}
                     <button
                         onClick={onClose}
@@ -229,8 +229,8 @@ const ProjectSimulator: React.FC<ProjectSimulatorProps> = ({ onClose }) => {
                     {!submitted ? (
                         <>
                             {/* Header */}
-                            <div className="mb-8 pr-10">
-                                <div className="tag-chip mb-6">
+                            <div className="mb-5 sm:mb-8 pr-8 sm:pr-10">
+                                <div className="tag-chip mb-4 sm:mb-6">
                                     <HeaderIcon size={12} />
                                     Solicitar Proposta
                                 </div>

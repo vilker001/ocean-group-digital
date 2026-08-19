@@ -54,8 +54,8 @@ export const socialMedia = {
     pricing: [
         {
             name: 'Gestão + Conteúdo',
-            price: '10.000',
-            period: 'Assinatura Mensal',
+            price: 'Sob Consulta',
+            period: 'Estratégia sob medida',
             features: [
                 'Planeamento de Conteúdo Mensal',
                 'Design de Posts & Stories (12/mês)',
@@ -64,13 +64,13 @@ export const socialMedia = {
                 'Gestão de Postagens',
                 'Relatórios de Engajamento'
             ],
-            cta: 'Impulsionar Marca',
+            cta: 'Consultar Estratégia',
             highlight: false
         },
         {
             name: 'Gestão + Tráfego',
-            price: '14.500',
-            period: 'Assinatura Mensal',
+            price: 'Sob Consulta',
+            period: 'Estratégia sob medida',
             features: [
                 'Tudo do Plano de Conteúdo',
                 'Gestão de Tráfego Pago (Ads)',
@@ -79,7 +79,7 @@ export const socialMedia = {
                 'Remarketing Estratégico',
                 'Relatórios de Performance'
             ],
-            cta: 'Escalar Vendas',
+            cta: 'Consultar Estratégia',
             highlight: true,
             tag: 'MAIS POPULAR'
         },

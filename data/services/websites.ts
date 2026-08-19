@@ -54,8 +54,8 @@ export const websites = {
     pricing: [
         {
             name: 'Básico',
-            price: '10.000',
-            period: 'USO ÚNICO',
+            price: 'Sob Consulta',
+            period: 'ESCOPO SOB MEDIDA',
             features: [
                 'Até 3 páginas (Home, Sobre, Contacto)',
                 'Domínio (.co.mz, .com, .org, etc...)',
@@ -64,39 +64,37 @@ export const websites = {
                 'Formulário de contacto',
                 '2 E-mails profissionais'
             ],
-            cta: 'ESCOLHER PLANO',
+            cta: 'SOLICITAR CONSULTA',
             highlight: false
         },
         {
             name: 'Pro + SEO',
-            price: '12.500',
-            period: 'USO ÚNICO',
+            price: 'Sob Consulta',
+            period: 'ESCOPO SOB MEDIDA',
             features: [
                 'Todos os resultados do pacote Básico',
                 'De 5 páginas em diante',
                 '5 E-mails profissionais',
                 'Google Analytics',
                 'Otimização SEO',
-                'Blog integrado',
-                'Certificado SSL'
+                'Blog integrado'
             ],
-            cta: 'ESCOLHER PLANO',
+            cta: 'SOLICITAR CONSULTA',
             highlight: true,
             tag: 'MAIS POPULAR'
         },
         {
-            name: 'E-Commerce + IA',
-            price: '35.000',
-            period: 'USO ÚNICO',
+            name: 'E-Commerce / Custom',
+            price: 'Sob Consulta',
+            period: 'SOLUÇÃO PERSONALIZADA',
             features: [
-                'Todos os recursos do pacote Pro',
-                'Pagamentos online (Cartão, M-Pesa, etc)',
-                'Gestão de produtos e pedidos',
-                '10 E-mails profissionais',
-                'Loja online completa',
-                'Chat ao Vivo (Ocean Bot)'
+                'Loja online completa com carrinho',
+                'Integração M-Pesa / Cartão de Crédito',
+                'Painel de gestão de inventário',
+                'E-mails profissionais ilimitados',
+                'Relatórios avançados de conversão'
             ],
-            cta: 'ESCOLHER PLANO',
+            cta: 'SOLICITAR CONSULTA',
             highlight: false,
             tag: 'LOJAS'
         }

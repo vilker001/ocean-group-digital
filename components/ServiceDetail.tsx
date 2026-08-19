@@ -155,18 +155,7 @@ const ServiceDetail: React.FC = () => {
 
   const deliverables = service.deliverables?.items || [];
   const [activeDeliverable, setActiveDeliverable] = useState(0);
-  const [isHoveringDeliverables, setIsHoveringDeliverables] = useState(false);
   const currentDeliverable = deliverables[activeDeliverable] || deliverables[0];
-
-  useEffect(() => {
-    let interval: ReturnType<typeof setInterval> | undefined;
-    if (isHoveringDeliverables && deliverables.length > 0) {
-      interval = setInterval(() => {
-        setActiveDeliverable((prev) => (prev + 1) % deliverables.length);
-      }, 3000);
-    }
-    return () => clearInterval(interval);
-  }, [isHoveringDeliverables, deliverables.length]);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -310,8 +299,6 @@ const ServiceDetail: React.FC = () => {
                 <div
                   className="sd-tab-rail"
                   role="tablist"
-                  onMouseEnter={() => setIsHoveringDeliverables(true)}
-                  onMouseLeave={() => setIsHoveringDeliverables(false)}
                 >
                   {deliverables.map((item, index) => (
                     <button
@@ -325,7 +312,7 @@ const ServiceDetail: React.FC = () => {
                       <span>0{index + 1}</span>
                       <span>
                         <strong>{item.title}</strong>
-                        <small>{item.description}</small>
+                        <small className="min-h-[2.8em] block">{item.description}</small>
                       </span>
                     </button>
                   ))}
@@ -336,14 +323,17 @@ const ServiceDetail: React.FC = () => {
                 <div className="sd-frame sd-frame--dark">
                   <img 
                     className="sd-frame__media" 
-                    src={currentDeliverable?.image || '/images/hero_devices.png'} 
+                    src={currentDeliverable?.image || '/assets/content-impact-1.png'} 
                     alt={currentDeliverable?.title} 
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = '/assets/content-impact-1.png';
+                    }}
                   />
                   <div className="sd-frame__shade" />
-                  <div className="sd-frame__caption">
+                  <div className="sd-frame__caption min-h-[140px]">
                     <span>{`ETAPA 0${activeDeliverable + 1}`}</span>
                     <h3>{currentDeliverable?.title}</h3>
-                    <p>{currentDeliverable?.description}</p>
+                    <p className="min-h-[3em]">{currentDeliverable?.description}</p>
                   </div>
                 </div>
               </div>

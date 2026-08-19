@@ -54,8 +54,8 @@ export const chatbots = {
     pricing: [
         {
             name: 'Fluxo Estruturado',
-            price: '4.500',
-            period: 'Assinatura Mensal',
+            price: 'Sob Consulta',
+            period: 'Automação Sob Medida',
             features: [
                 'Fluxo de botões inteligente',
                 'Integração WhatsApp Business',
@@ -64,13 +64,13 @@ export const chatbots = {
                 'Respostas automáticas 24/7',
                 'Painel de controle de leads'
             ],
-            cta: 'Ativar Automação',
+            cta: 'Consultar Automação',
             highlight: false
         },
         {
             name: 'IA Cognitiva',
-            price: '7.000',
-            period: 'Assinatura Mensal',
+            price: 'Sob Consulta',
+            period: 'Automação Sob Medida',
             features: [
                 'Inteligência Artificial (NLP)',
                 'Esclarecimento de dúvidas complexas',
@@ -79,7 +79,7 @@ export const chatbots = {
                 'Multicanais (Whats, FB, Web)',
                 'Transbordo para humano'
             ],
-            cta: 'Ativar IA',
+            cta: 'Consultar IA',
             highlight: true,
             tag: 'RECOMENDADO'
         }
