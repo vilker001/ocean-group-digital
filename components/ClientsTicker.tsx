@@ -1,15 +1,12 @@
 import React from 'react';
-import { Wind, Grid, Network, Activity, Cpu, Layers, Zap, TrendingUp } from 'lucide-react';
 
 const clients = [
-    { name: 'Spiral Lavandarias', icon: Wind },
-    { name: '4.you Services', icon: Grid },
-    { name: 'Namaste Universe', icon: Network },
-    { name: 'Igreja M. do Messias', icon: Activity },
-    { name: 'Ergonómika', icon: Cpu },
-    { name: 'Akam Capital Partners', icon: Layers },
-    { name: 'Thunder Graphics', icon: Zap },
-    { name: '01-Capital', icon: TrendingUp }
+    { name: '01-CapitalFX Corporation', image: '/images/capital.png', scale: 'scale-[2.5]' },
+    { name: 'Ergonómika', image: '/images/ergonomia.png', scale: 'scale-[1.0]' },
+    { name: 'Igreja Mundial do Messias', image: '/images/igreja.png', scale: 'scale-[1.0]' },
+    { name: 'GadgetVerse Store', image: '/images/byte.png', scale: 'scale-[2.5]' },
+    { name: 'Aura Cerimonial', image: '/images/Aura.png', scale: 'scale-[1.4]' },
+    { name: 'Yatel Solutions', image: '/images/yatel.png', scale: 'scale-[1.0]' },
 ];
 
 const ClientsTicker: React.FC = () => {
@@ -35,29 +32,21 @@ const ClientsTicker: React.FC = () => {
             {/* Ticker content */}
             <div className="flex w-full overflow-hidden mask-fade-sides">
                 <div className="flex animate-scroll-infinite gap-16 md:gap-20 items-center group-hover:pause-animation min-w-max">
-                    {[...clients, ...clients, ...clients, ...clients].map((client, i) => {
-                        const ClientIcon = client.icon;
-                        return (
-                            <div
-                                key={i}
-                                className="flex items-center gap-3 transition-all duration-300 cursor-default rounded-lg px-3 py-2"
-                                style={{ opacity: 0.3 }}
-                                onMouseEnter={e => (e.currentTarget as HTMLElement).style.opacity = '1'}
-                                onMouseLeave={e => (e.currentTarget as HTMLElement).style.opacity = '0.3'}
-                            >
-                                <ClientIcon
-                                    size={24}
-                                    style={{ color: '#0B1532' }}
-                                />
-                                <span
-                                    className="text-xs font-extrabold uppercase tracking-wider hidden md:block whitespace-nowrap"
-                                    style={{ color: '#0B1532' }}
-                                >
-                                    {client.name}
-                                </span>
-                            </div>
-                        );
-                    })}
+                    {[...clients, ...clients, ...clients, ...clients].map((client, i) => (
+                        <div
+                            key={i}
+                            className="flex items-center justify-center transition-all duration-300 cursor-default rounded-lg px-2 py-1 h-12 w-36"
+                            style={{ opacity: 0.8 }}
+                            onMouseEnter={e => (e.currentTarget as HTMLElement).style.opacity = '1'}
+                            onMouseLeave={e => (e.currentTarget as HTMLElement).style.opacity = '0.8'}
+                        >
+                            <img
+                                src={client.image}
+                                alt={client.name}
+                                className={`max-h-11 max-w-[140px] w-auto h-auto object-contain block transform ${client.scale}`}
+                            />
+                        </div>
+                    ))}
                 </div>
             </div>
 

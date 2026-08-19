@@ -109,9 +109,9 @@ const Navbar: React.FC<NavbarProps> = ({ onSimulateClick }) => {
       {/* Mobile Overlay */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-[110] flex flex-col justify-center p-8 sm:p-12 space-y-6"
+          className="lg:hidden fixed inset-0 top-0 left-0 w-full h-screen h-[100dvh] z-[999] flex flex-col justify-center p-8 sm:p-12 space-y-6"
           style={{
-            background: 'rgba(247, 249, 255, 0.98)',
+            background: '#F7F9FF',
             backdropFilter: 'blur(32px)',
             animation: 'revealUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards'
           }}

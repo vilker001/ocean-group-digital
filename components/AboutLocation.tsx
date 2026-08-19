@@ -28,20 +28,20 @@ const AboutLocation = () => (
               </div>
             </article>
 
-            <div className="grid grid-cols-2 gap-3">
-              <article className="location-card flex gap-3 p-4 rounded-2xl">
-                <div className="location-card__icon location-card__icon--secondary p-2.5 rounded-lg h-fit"><Phone size={16} /></div>
-                <div>
-                  <h3 className="location-card__title text-[10px] font-bold mb-0.5">Telefone</h3>
-                  <p className="location-card__text text-[10px]">+258 87 837 6605</p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <article className="location-card flex gap-3 p-4 rounded-2xl items-center">
+                <div className="location-card__icon location-card__icon--secondary p-2.5 rounded-lg shrink-0"><Phone size={16} /></div>
+                <div className="min-w-0">
+                  <h3 className="location-card__title text-[11px] font-bold mb-0.5">Telefone</h3>
+                  <p className="location-card__text text-[11px] whitespace-nowrap">+258 87 837 6605</p>
                 </div>
               </article>
 
-              <article className="location-card flex gap-3 p-4 rounded-2xl">
-                <div className="location-card__icon location-card__icon--accent p-2.5 rounded-lg h-fit"><Mail size={16} /></div>
-                <div>
-                  <h3 className="location-card__title text-[10px] font-bold mb-0.5">E-mail</h3>
-                  <p className="location-card__text text-[11px] truncate">contacto@oceangroup.co.mz</p>
+              <article className="location-card flex gap-3 p-4 rounded-2xl items-center">
+                <div className="location-card__icon location-card__icon--accent p-2.5 rounded-lg shrink-0"><Mail size={16} /></div>
+                <div className="min-w-0 overflow-hidden">
+                  <h3 className="location-card__title text-[11px] font-bold mb-0.5">E-mail</h3>
+                  <p className="location-card__text text-[11px] break-all sm:break-normal sm:truncate" title="contacto@oceangroup.co.mz">contacto@oceangroup.co.mz</p>
                 </div>
               </article>
             </div>
